@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-if [ $# -ne 2 ]; then
-	echo "Pass day and part to fetch" >&2
+if [ $# -ne 1 ]; then
+	echo "Pass day" >&2
 	exit 1
 fi
 
@@ -15,7 +15,12 @@ curl -s -o "${num}_input.txt" "https://adventofcode.com/2026/day/$1/input" --coo
 echo "Fetching example '${num}_example.txt'"
 curl -s "https://adventofcode.com/2026/day/$1" | sed -z -e 's/.*<pre><code>//' -e 's/<\/code><\/pre>.*//' > "${num}_example.txt"
 # Setup template
-if [ ! -f "${num}_1.rs" ]; then
-	echo "Creating solution from template '${num}_1.rs'"
-	cp template.rs "${num}_1.rs"
+script="$num.rs"
+if [ ! -f "$script" ]; then
+	echo "Creating solution from template '$script'"
+	cp template.rs "$script"
 fi
+# Link current day to main.rs
+echo "Creating symlink"
+ln -sf "../$script" src/main.rs
+
