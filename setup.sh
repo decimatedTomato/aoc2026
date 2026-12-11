@@ -9,7 +9,7 @@ fi
 printf -v num '%02i' "$1"
 
 # Fetch input
-if [ ! -f  cookies-adventofocode-com.txt ]; then
+if [ ! -f cookies-adventofcode-com.txt ]; then
 	echo 'Need a cookie' >&2
 	exit 1
 fi
@@ -26,5 +26,6 @@ if [ ! -f "$script" ]; then
 fi
 # Link current day to main.rs
 echo "Creating symlink"
+mkdir -p src
 ln -sf "../$script" src/main.rs
 
