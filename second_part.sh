@@ -6,7 +6,11 @@ if [ $# -ne 1 ]; then
 fi
 
 day=${1%.rs}
+
+# Update script
 script="${day}_2.rs"
-cp "$1" "$script"
+if [ ! -f "$script" ]; then
+	cp "$1" "$script"
+fi
 ln -sf "../$script" src/main.rs
 

@@ -9,6 +9,10 @@ fi
 printf -v num '%02i' "$1"
 
 # Fetch input
+if [ ! -f  cookies-adventofocode-com.txt ]; then
+	echo 'Need a cookie' >&2
+	exit 1
+fi
 echo "Fetching input '${num}_input.txt'"
 curl -s -o "${num}_input.txt" "https://adventofcode.com/2026/day/$1/input" --cookie cookies-adventofcode-com.txt 
 # Fetch example
